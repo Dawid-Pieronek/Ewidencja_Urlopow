@@ -1,0 +1,67 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ewidencja_Urlopow.NowyWniosekPage"
+             Title="Nowy Wniosek"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30">
+
+            <Label Text="Formularz wniosku" FontSize="28" FontAttributes="Bold" TextColor="#2B3C50" />
+            <Label Text="Wypełnij szczegóły swojego urlopu" FontSize="14" TextColor="Gray" Margin="0,-15,0,10" />
+
+            <Border StrokeShape="RoundRectangle 15" 
+                    StrokeThickness="0" 
+                    BackgroundColor="White" 
+                    Padding="25">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,5" Radius="10" Opacity="0.05" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Rodzaj urlopu" FontAttributes="Bold" TextColor="#2B3C50" />
+                    <Picker x:Name="RodzajUrlopuPicker" 
+                            Title="Wybierz z listy..." 
+                            BackgroundColor="#F8F9FA" 
+                            TextColor="#2B3C50" />
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15" Margin="0,10,0,0">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Data początkowa" FontAttributes="Bold" TextColor="#2B3C50" />
+                            <DatePicker x:Name="DataOdPicker" 
+                                        Format="dd.MM.yyyy" 
+                                        BackgroundColor="#F8F9FA" 
+                                        TextColor="#2B3C50" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Data końcowa" FontAttributes="Bold" TextColor="#2B3C50" />
+                            <DatePicker x:Name="DataDoPicker" 
+                                        Format="dd.MM.yyyy" 
+                                        BackgroundColor="#F8F9FA" 
+                                        TextColor="#2B3C50" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Zastępca (opcjonalnie)" FontAttributes="Bold" TextColor="#2B3C50" Margin="0,10,0,0" />
+                    <Picker x:Name="ZastepcaPicker" 
+                            Title="Wybierz pracownika..." 
+                            BackgroundColor="#F8F9FA" 
+                            TextColor="#2B3C50" />
+
+                    <Button Text="Wyślij wniosek" 
+                            Clicked="OnSubmitClicked"
+                            BackgroundColor="#27AE60" 
+                            TextColor="White" 
+                            CornerRadius="10" 
+                            HeightRequest="50" 
+                            FontAttributes="Bold"
+                            Margin="0,20,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

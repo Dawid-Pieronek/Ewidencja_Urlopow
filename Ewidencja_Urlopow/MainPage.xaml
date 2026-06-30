@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ewidencja_Urlopow.MainPage">
+
+    <ScrollView x:Name="MainContainer">
+        <ScrollView.Resources>
+
+            <Style x:Key="BlueActionButtonStyle" TargetType="Button">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#2980B9" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#3498DB" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#1C5980" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <Style x:Key="DarkActionButtonStyle" TargetType="Button">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#34495E" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#465E77" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#212F3D" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+        </ScrollView.Resources>
+        <VerticalStackLayout Spacing="30" Padding="100">
+
+            <Label x:Name="WelcomeLabel" 
+               FontSize="28" 
+               FontAttributes="Bold" 
+               TextColor="CornflowerBlue" />
+
+            <Label Text="Twój pulpit pracowniczy" 
+               FontSize="16" 
+               TextColor="FloralWhite" 
+               Margin="0,-15,0,0"/>
+
+            <Border StrokeShape="RoundRectangle 15" 
+                StrokeThickness="0" 
+                BackgroundColor="MintCream"
+                Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,5" Radius="10" Opacity="0.1" />
+                </Border.Shadow>
+
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, *">
+                    <Label Grid.Row="0" Grid.ColumnSpan="2" Text="Dostępne dni wolne" FontAttributes="Bold" FontSize="18" Margin="0,0,0,15" TextColor="Green" />
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                        <Label Text="Zaległy (2025)" TextColor="DarkSlateGray" FontSize="14" />
+                        <Label x:Name="ZaleglyLabel" Text="..." FontSize="32" FontAttributes="Bold" TextColor="MediumVioletRed" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                        <Label Text="Bieżący (2026)" TextColor="DarkSlateGrey" FontSize="14" />
+                        <Label x:Name="BiezacyLabel" Text="..." FontSize="32" FontAttributes="Bold" TextColor="Green" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="Szybkie akcje" FontAttributes="Bold" FontSize="18" Margin="0,10,0,0" />
+
+            <Button Text="➕ Złóż nowy wniosek" 
+                Style="{StaticResource BlueActionButtonStyle}"
+                TextColor="White" 
+                CornerRadius="8" 
+                HeightRequest="50"
+                Clicked="OnRequestVacationClicked" />
+
+            <Button Text="📅 Historia moich wniosków" 
+                Style="{StaticResource DarkActionButtonStyle}"
+                TextColor="White" 
+                CornerRadius="8" 
+                HeightRequest="50"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

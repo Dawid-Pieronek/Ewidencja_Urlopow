@@ -1,0 +1,68 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ewidencja_Urlopow.LoginPage"
+             Title="Logowanie"
+             BackgroundColor="#F4F6F9">
+
+    <ContentPage.Resources>
+        <Style x:Key="AnimatedButtonStyle" TargetType="Button">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#2980B9" />
+                            </VisualState.Setters>
+                        </VisualState>
+
+                        <VisualState x:Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#3498DB" />
+                            </VisualState.Setters>
+                        </VisualState>
+
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#1C5980" />
+                            </VisualState.Setters>
+                        </VisualState>
+
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <Border StrokeShape="RoundRectangle 20"
+            StrokeThickness="0"
+            BackgroundColor="White"
+            WidthRequest="350"
+            VerticalOptions="Center"
+            Padding="30">
+
+        <Border.Shadow>
+            <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.05" />
+        </Border.Shadow>
+
+        <VerticalStackLayout Spacing="20">
+            <Label Text="Ewidencja Urlopów" FontSize="24" HorizontalOptions="Center" FontAttributes="Bold" TextColor="#2B3C50" />
+            <Label Text="Zaloguj się do swojego konta" FontSize="14" HorizontalOptions="Center" TextColor="Gray" Margin="0,-15,0,10" />
+
+            <Entry x:Name="EmailEntry" Placeholder="E-mail (np. jan@firma.pl)" BackgroundColor="#F8F9FA" TextColor="#2B3C50" />
+            <Entry x:Name="PasswordEntry" Placeholder="Hasło" IsPassword="True" BackgroundColor="#F8F9FA" TextColor="#2B3C50" />
+
+            <Button Text="Zaloguj się" 
+        Clicked="OnLoginClicked" 
+        Style="{StaticResource AnimatedButtonStyle}"
+        BackgroundColor="#2980B9" 
+        TextColor="White" 
+        CornerRadius="10" 
+        HeightRequest="50" 
+        FontAttributes="Bold" />
+
+            <Label x:Name="ErrorLabel" TextColor="Red" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </Border>
+
+</ContentPage>
