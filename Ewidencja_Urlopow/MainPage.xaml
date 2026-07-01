@@ -103,7 +103,24 @@
                 Style="{StaticResource DarkActionButtonStyle}"
                 TextColor="White" 
                 CornerRadius="8" 
-                HeightRequest="50"/>
+                HeightRequest="50"
+                Clicked="OnHistoryClicked"/>
+
+            <Button x:Name="BtnPanelKierownika"
+                Text="👑 Panel Kierownika" 
+                BackgroundColor="#F39C12"
+                TextColor="White" 
+                CornerRadius="8" 
+                HeightRequest="50"
+                IsVisible="False"
+                Clicked="OnPanelKierownikaClicked" />
+
+            <Button Text="🚪 Wyloguj się" 
+                BackgroundColor="Transparent"
+                TextColor="#E74C3C" 
+                FontAttributes="Bold" 
+                Margin="0,15,0,0"
+                Clicked="OnLogoutClicked" />
 
         </VerticalStackLayout>
     </ScrollView>

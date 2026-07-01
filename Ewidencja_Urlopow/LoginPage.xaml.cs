@@ -22,6 +22,7 @@ public partial class LoginPage : ContentPage
         if (user != null)
         {
             UserSession.PracownikId = user.PracownikId;
+            UserSession.CzyKierownik = user.CzyKierownik;
             UserSession.Imie = user.Imie;
             UserSession.Nazwisko = user.Nazwisko;
             UserSession.LimitAktualny = user.LimitAktualny;

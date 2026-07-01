@@ -1,0 +1,58 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ewidencja_Urlopow.PanelKierownikaPage"
+             Title="Panel Kierownika"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30">
+
+            <Label Text="Wnioski do akceptacji" FontSize="28" FontAttributes="Bold" TextColor="#2B3C50" />
+            <Label Text="Zarządzaj urlopami swojego zespołu" FontSize="14" TextColor="Gray" Margin="0,-15,0,10" />
+
+            <Label x:Name="BrakWnioskowLabel" Text="Świetna robota! Nie masz żadnych wniosków do rozpatrzenia." FontSize="16" HorizontalOptions="Center" TextColor="#27AE60" IsVisible="False" Margin="0,20,0,0" />
+
+            <CollectionView x:Name="WnioskiCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 12" 
+                                StrokeThickness="0" 
+                                BackgroundColor="White" 
+                                Margin="0,0,0,15" 
+                                Padding="20">
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,4" Radius="8" Opacity="0.05" />
+                            </Border.Shadow>
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Label Text="{Binding ImieINazwisko}" FontAttributes="Bold" FontSize="18" TextColor="#2B3C50" />
+                                <Label Text="{Binding Rodzaj}" FontSize="14" TextColor="#2980B9" FontAttributes="Bold" />
+                                <Label Text="{Binding Okres}" FontSize="14" TextColor="#7F8C8D" />
+                                <Label Text="{Binding DniRobocze, StringFormat='Liczba dni roboczych: {0}'}" FontSize="14" TextColor="#7F8C8D" />
+
+                                <Grid ColumnDefinitions="*, *" ColumnSpacing="15" Margin="0,15,0,0">
+                                    <Button Grid.Column="0" 
+                                            Text="✅ Akceptuj" 
+                                            BackgroundColor="#27AE60" 
+                                            TextColor="White" 
+                                            CornerRadius="8"
+                                            Clicked="OnAkceptujClicked" />
+
+                                    <Button Grid.Column="1" 
+                                            Text="❌ Odrzuć" 
+                                            BackgroundColor="#E74C3C" 
+                                            TextColor="White" 
+                                            CornerRadius="8"
+                                            Clicked="OnOdrzucClicked" />
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
